@@ -79,6 +79,7 @@ falkon-3.1.0-native-scrollbars.patch
 falkon-3.1.0-omdv-settings.patch
 falkon-3.1.0-menuentry.patch
 falkon-3.1.0-compile.patch
+falkon-26.08.3-python315-modexport.patch
 falkon-25.08.1-find-pyside.patch
 
 %files
