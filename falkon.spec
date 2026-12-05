@@ -29,6 +29,7 @@ BuildRequires:	cmake(Qt6QuickWidgets)
 BuildRequires:	cmake(Qt6Test)
 BuildRequires:	cmake(Qt6Core5Compat)
 BuildRequires:	pkgconfig(python3)
+BuildRequires:	cmake(KF6Archive)
 BuildRequires:	cmake(KF6Wallet)
 BuildRequires:	cmake(KF6I18n)
 # Optional -- having them enables KDE integration
