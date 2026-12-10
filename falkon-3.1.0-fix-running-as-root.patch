@@ -1,6 +1,5 @@
-diff -up falkon-3.2.0/src/main/main.cpp.3~ falkon-3.2.0/src/main/main.cpp
---- falkon-3.2.0/src/main/main.cpp.3~	2022-02-02 04:58:26.649865176 +0100
-+++ falkon-3.2.0/src/main/main.cpp	2022-02-02 04:58:44.302956710 +0100
+--- a/src/main/main.cpp	2026-12-10 16:44:01.522440788 +0100
++++ b/src/main/main.cpp	2026-12-10 16:44:01.522461688 +0100
 @@ -20,6 +20,9 @@
  
  #include <iostream>
@@ -11,19 +10,14 @@ diff -up falkon-3.2.0/src/main/main.cpp.3~ falkon-3.2.0/src/main/main.cpp
  #ifndef Q_OS_WIN
  void msgHandler(QtMsgType type, const QMessageLogContext &context, const QString &msg)
  {
-@@ -61,6 +64,17 @@ int main(int argc, char* argv[])
-     }
-     delete socket;
+@@ -52,6 +55,12 @@
+     qInstallMessageHandler(&msgHandler);
+ #endif
  
-+    if(getuid() == 0 || geteuid() == 0) {
-+	    // QtWebEngine with sandboxing can't run as root
-+	    // https://bugs.chromium.org/p/chromium/issues/detail?id=638180
-+	    // So we need to either switch to another user, or
-+	    // disable sandboxing.
-+	    // Since a user might be trying to download stuff to
-+	    // a root-owned directory when recovering a system etc.,
-+	    // let's go for the latter...
-+	    qputenv("QTWEBENGINE_DISABLE_SANDBOX", QByteArray::number(1));
++    if (getuid() == 0 || geteuid() == 0) {
++        // QtWebEngine's sandbox cannot start as root, and the
++        // installer runs the browser that way.
++        qputenv("QTWEBENGINE_DISABLE_SANDBOX", QByteArray::number(1));
 +    }
 +
      // Hack to fix QT_STYLE_OVERRIDE with QProxyStyle

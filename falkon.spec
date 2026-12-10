@@ -7,8 +7,8 @@
 
 Summary:	Fast, lightweight web browser based on QtWebEngine
 Name:		falkon
-Version:	26.08.3
-Release:	2
+Version:	26.12.0
+Release:	1
 Source0:	https://download.kde.org/%{stable}/release-service/%{version}/src/falkon-%{version}.tar.xz
 License:	GPLv3+ and BSD and LGPLv2.1 and GPLv2+ and MPL
 Group:		Networking/WWW
@@ -77,7 +77,6 @@ falkon-3.1.0-not-in-More-menu.patch
 falkon-3.1.0-fix-running-as-root.patch
 falkon-3.1.0-native-scrollbars.patch
 falkon-3.1.0-omdv-settings.patch
-falkon-3.1.0-menuentry.patch
 falkon-3.1.0-compile.patch
 falkon-26.08.3-python315-modexport.patch
 falkon-25.08.1-find-pyside.patch
