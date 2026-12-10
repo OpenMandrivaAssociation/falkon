@@ -1,6 +1,6 @@
---- a/src/main/main.cpp	2026-12-10 16:44:01.522440788 +0100
-+++ b/src/main/main.cpp	2026-12-10 16:44:01.522461688 +0100
-@@ -20,6 +20,9 @@
+--- a/src/main/main.cpp	2026-12-10 19:42:52.629735871 +0100
++++ b/src/main/main.cpp	2026-12-10 19:42:52.541548228 +0100
+@@ -21,6 +21,9 @@
  
  #include <iostream>
  
@@ -10,9 +10,9 @@
  #ifndef Q_OS_WIN
  void msgHandler(QtMsgType type, const QMessageLogContext &context, const QString &msg)
  {
-@@ -52,6 +55,12 @@
-     qInstallMessageHandler(&msgHandler);
- #endif
+@@ -62,6 +65,12 @@
+     }
+     delete socket;
  
 +    if (getuid() == 0 || geteuid() == 0) {
 +        // QtWebEngine's sandbox cannot start as root, and the
